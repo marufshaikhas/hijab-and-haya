@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HIJAB & HAYA | Dubai Abayas & Modest Couture</title>
+  <title>HIJAB &amp; HAYA | Dubai Abayas &amp; Modest Couture</title>
   <meta name="description" content="Official Store Concierge for HIJAB & HAYA (@hijab_and_haya_01) — Dubai Abayas, Luxury Hijabs & Accessories in Kurla West, Mumbai." />
 
   <!-- Editorial Luxury Typography: Cormorant Garamond + Plus Jakarta Sans -->
@@ -122,6 +122,67 @@
     .delay-4 { animation-delay: 0.26s; }
     .delay-5 { animation-delay: 0.33s; }
     .delay-6 { animation-delay: 0.40s; }
+
+    /* Spotlight Tour Styling (Dark tooltip card + step dots + arrow) */
+    .tour-scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 18, 16, 0.42);
+      z-index: 35;
+      transition: opacity 0.22s ease;
+    }
+
+    .tour-spotlight {
+      position: relative;
+      z-index: 42 !important;
+      box-shadow: 0 0 0 3px #FAF7F2, 0 0 0 6px #C5A068, 0 16px 36px rgba(27, 24, 21, 0.28) !important;
+    }
+
+    .tour-card {
+      position: fixed;
+      z-index: 50;
+      width: 280px;
+      background: #1C1815;
+      color: #FAF7F2;
+      border: 1px solid rgba(197, 160, 104, 0.42);
+      border-radius: 16px;
+      padding: 13px 14px 12px;
+      box-shadow: 0 20px 44px -10px rgba(21, 18, 16, 0.55);
+      transition: top 0.24s cubic-bezier(0.22, 1, 0.36, 1), left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tour-beak {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #1C1815;
+      transform: rotate(45deg);
+    }
+
+    .tour-beak.up {
+      top: -6px;
+      border-left: 1px solid rgba(197, 160, 104, 0.42);
+      border-top: 1px solid rgba(197, 160, 104, 0.42);
+    }
+
+    .tour-beak.down {
+      bottom: -6px;
+      border-right: 1px solid rgba(197, 160, 104, 0.42);
+      border-bottom: 1px solid rgba(197, 160, 104, 0.42);
+    }
+
+    .tour-dot {
+      height: 5px;
+      width: 5px;
+      border-radius: 999px;
+      background: rgba(250, 247, 242, 0.28);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tour-dot.active {
+      width: 16px;
+      background: #C5A068;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-bronze-pale selection:text-espresso">
@@ -143,18 +204,18 @@
       whatsappUrl: "https://wa.me/919137225602?text=Assalamu%20Alaikum%20Hijab%20%26%20Haya!%20I%20scanned%20your%20store%20QR.",
       instagramUrl: "https://www.instagram.com/hijab_and_haya_01/",
       instagramAppUrl: "instagram://user?username=hijab_and_haya_01",
-      
+
       // Instagram Story Universal Link (Automatically triggers app on mobile)
       instagramStoryWebUrl: "https://www.instagram.com/stories/hijab_and_haya_01/",
-      
+
       youtubeUrl: "https://www.youtube.com/@hijabandhaya",
       youtubeAppUrl: "vnd.youtube://www.youtube.com/@hijabandhaya",
-      
+
       googleSearchShopUrl: "https://www.google.com/search?q=HIJABandHAYA+shop+kurla+yt&sca_esv=fd88f76258bdd1cc&sxsrf=AKL5yDjdIrQfkThB8MFafqcqsEW0TlbQWg%3A1794983002521&ei=WkT9arKjH5mOseMPt4bvsQk&biw=1600&bih=832&uact=5&oq=HIJABandHAYA+shop+kurla+yt&gs_lp=Egxnd3Mtd2l6LXNlcnAiGkhJSkFCYW5kSEFZQSBzaG9wIGt1cmxhIHl0MgUQIRigATIFECEYoAEyBRAhGKABSLsGUIIBWNEFcAF4AJABAJgBwQGgAeoCqgEDMC4yuAEDyAEA-AEBmAIDoAKLA8ICCBAAGO8FGLADwgILEAAYgAQYogQYsAPCAgUQABjvBcICCBAAGIAEGKIEmAMAiAYBkAYFkgcFMS4xLjGgB4cGsgcFMC4xLjG4B4QDwgcFMi0yLjHIBxOACAE&sclient=gws-wiz-serp",
-      
+
       // PC/Laptop ke liye purana direct popup link
       googleReviewPopupUrl: "https://www.google.com/search?q=HIJABandHAYA+shop+kurla#lrd=0x3be7c9d232edb9c9:0xd1a0561d765121c1,3,,,,",
-      
+
       // Mobile ke liye naya review link
       googleReviewMobileUrl: "https://www.google.com/search?sca_esv=ed9548b45829def7&sxsrf=AKL5yDhjlmJDrxfHs0IX_sP3JxQUgisk7g:1794991033451&q=hijab+and+haya+mumbai+reviews&uds=AE2AFgacNfPd1eGdhABemk3lGE52hWT7e8_mMIp3Kcf766x3wrAmpqm7xomk4UKNVsDQF9tjOWXugQaX62Yn2eJ4Uu7Cu9A59uMBHyWYoC6Ft_QAIZxR4TO4vf2TbBxuWPDzV7vRkV1b6N828vq7NBeTt2WgswlP9L3-53Azy_Y0DgcRCuZp6zD8x1eHWQSIUgku6Psuj0aaLcsTS4Q5W-HGVdyCpq7SsE_AEiR_Q74FzsSx1X6fgVKXXRvaJkpWq2h8HiFoNB7xB_8nP-TYiSirvfCSukR_mXaA5IfxjTH-9c2boIeLkLn7_UTm1TNyD28G8UqdebAb0BCVuJAxgMIkFrfXkNuHHF2OVpLbDte5QLlRIRWkg8wAc-M2kQezJlE3SdFv7SbmFNFTgBgjP-Ev5qFzdNBszo6CTkN19hFYCz8-iOqkky0bLzwk3Dzw4HD9Hq_wwZ_WkJ7m2nZ7QTmmo74T0jL_TQ&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95cyOl63req4luo5_9NH_7r91NzzVIHl3UMRjI2mc5Db-6p3OxZYkg3zFjXsiaa0GzaNjvlPKTvIMxFZ-gqarBDXSl2K0puqyLGliRM0LkOHlZsADbbA%3D%3D&sa=X&ved=2ahUKEwjrsrfljZGYAxVtyqACHQx5NQgQk8gLegQIHhAB&ictx=1&biw=384&bih=699&dpr=2.81#ebo=2",
 
@@ -175,7 +236,7 @@
   <main class="w-full max-w-[440px] mx-auto px-4 pt-5 pb-12 flex flex-col gap-4">
 
     <!-- 1. FLOATING TOP UTILITY PILL -->
-    <header class="reveal delay-1 flex items-center justify-between">
+    <header class="reveal delay-1 flex items-center justify-between gap-2">
       <a id="top-rating-pill" href="#" target="_blank" rel="noopener noreferrer"
          class="couture-card inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold text-espresso">
         <!-- Google G Emblem -->
@@ -191,13 +252,20 @@
         <span id="rating-label" class="text-taupe font-medium">Verified Boutique</span>
       </a>
 
-      <!-- Share Store Button (Copies Link) -->
-      <button id="share-btn" type="button" aria-label="Copy Store Link"
-              class="couture-card w-10 h-10 rounded-full flex items-center justify-center text-espresso hover:text-bronze">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-        </svg>
-      </button>
+      <div class="flex items-center gap-2">
+        <button id="replay-guide-btn" type="button"
+                class="couture-card px-3 py-2 rounded-full text-[11px] font-semibold text-taupe hover:text-espresso transition-colors">
+          Guide
+        </button>
+
+        <!-- Share Store Button (Copies Link) -->
+        <button id="share-btn" type="button" aria-label="Copy Store Link"
+                class="couture-card w-10 h-10 rounded-full flex items-center justify-center text-espresso hover:text-bronze">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- 2. EDITORIAL BOUTIQUE HERO CARD WITH REAL LOGO & INSTA STORY RING -->
@@ -206,7 +274,7 @@
       <div class="absolute top-0 inset-x-12 h-[2px] bg-gradient-to-r from-transparent via-bronze-light to-transparent"></div>
 
       <!-- Real Logo Image with Instagram Story Ring -->
-      <div class="w-28 h-28 mx-auto mb-3.5 relative flex items-center justify-center">
+      <div id="story-ring-box" class="w-28 h-28 mx-auto mb-3.5 relative flex items-center justify-center rounded-full">
         <a id="logo-story-link" href="#" target="_blank" rel="noopener noreferrer" class="insta-story-ring w-full h-full block rounded-full" title="View Instagram Story">
           <div class="w-full h-full rounded-full bg-[#FAF7F2] p-1 overflow-hidden flex items-center justify-center">
             <!-- Logo Image Link -->
@@ -435,6 +503,38 @@
 
   </main>
 
+  <!-- =====================================================================
+       SPOTLIGHT TOOLTIP TOUR (Exact Copywriting + Step Dots + Arrow)
+  ====================================================================== -->
+  <div id="tour-scrim" class="tour-scrim hidden"></div>
+
+  <aside id="tour-card" class="tour-card hidden" role="dialog" aria-label="Interactive Guide">
+    <div id="tour-beak" class="tour-beak up"></div>
+
+    <div class="flex items-start justify-between gap-2">
+      <span id="tour-kicker" class="text-[10px] font-bold uppercase tracking-[0.14em] text-bronze-light">
+        STORE GUIDE
+      </span>
+      <button id="tour-close" type="button" aria-label="Close guide"
+              class="text-[#C7BEB2] hover:text-white text-xs leading-none px-1">
+        ✕
+      </button>
+    </div>
+
+    <p id="tour-body" class="text-[12.5px] text-[#FAF7F2]/92 leading-relaxed mt-1.5"></p>
+
+    <div class="flex items-center justify-between gap-3 mt-3.5">
+      <div id="tour-dots" class="flex items-center gap-1.5" aria-hidden="true"></div>
+
+      <button id="tour-next" type="button" aria-label="Next step"
+              class="w-8 h-8 rounded-lg bg-[#FAF7F2] hover:bg-bronze-pale text-espresso flex items-center justify-center transition shrink-0 shadow-sm">
+        <svg id="tour-next-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
   <!-- Floating Toast Feedback Banner -->
   <div id="toast" role="status" aria-live="polite"
        class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 z-50 bg-espresso text-ivory px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-semibold whitespace-nowrap border border-bronze-light/40">
@@ -455,7 +555,7 @@
       document.getElementById("store-status").textContent = STORE_CONFIG.statusText;
 
       document.getElementById("whatsapp-hero-btn").href = STORE_CONFIG.whatsappUrl;
-      
+
       // Instagram Profile Card Link Handler
       const instaCard = document.getElementById("instagram-card");
       instaCard.href = STORE_CONFIG.instagramUrl;
@@ -481,17 +581,17 @@
         }
       });
 
-      // Google Review Card (PC par purana popup link, Mobile par naya link)
+      // Google Review Card (PC par purana direct popup link, Mobile par naya link)
       const googleReviewCard = document.getElementById("google-review-card");
       const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-      
+
       if (isMobileDevice) {
         googleReviewCard.href = STORE_CONFIG.googleReviewMobileUrl;
       } else {
         googleReviewCard.href = STORE_CONFIG.googleReviewPopupUrl;
       }
 
-      // Instagram Story Logo Link (Direct web link jo phone mein automatically app trigger karega bina popup ke)
+      // Instagram Story Logo Link
       const logoLink = document.getElementById("logo-story-link");
       logoLink.href = STORE_CONFIG.instagramStoryWebUrl;
 
@@ -572,6 +672,200 @@
       document.getElementById("share-btn").addEventListener("click", () => {
         copyText(window.location.href, "Store link copied to clipboard!");
       });
+
+      // =====================================================================
+      // 6. SPOTLIGHT TOUR WITH EXACT USER COPYWRITING
+      // =====================================================================
+      const TOUR_STORAGE_KEY = "hijab_haya_exact_copy_tour_v1";
+
+      const STEPS = [
+        {
+          targetId: "top-rating-pill",
+          kicker: "VERIFIED BOUTIQUE",
+          text: "hamari shop goggle per hai zara nazar dale"
+        },
+        {
+          targetId: "share-btn",
+          kicker: "REFER & SHARE",
+          text: "link copy karke apne dost ko refer kare"
+        },
+        {
+          targetId: "story-ring-box",
+          kicker: "LATEST STORY",
+          text: "logo per click kare hamari latest story dekhe"
+        },
+        {
+          targetId: "whatsapp-hero-btn",
+          kicker: "WHATSAPP",
+          text: "Abaya catalogue, price aur direct order ke liye WhatsApp karein."
+        },
+        {
+          targetId: "instagram-card",
+          kicker: "INSTAGRAM",
+          text: "@hijab_and_haya_01 par daily new drops aur reels dekhein."
+        },
+        {
+          targetId: "youtube-card",
+          kicker: "YOUTUBE",
+          text: "Abaya drape aur hijab styling videos YouTube par dekhein."
+        },
+        {
+          targetId: "google-review-card",
+          kicker: "GOOGLE REVIEW",
+          text: "Hamari service pasand aayi ho toh Google par 5★ review dein."
+        },
+        {
+          targetId: "copy-wifi-btn",
+          kicker: "FREE WI-FI",
+          text: "Shop ke free Wi-Fi ka password ek click mein copy karein."
+        },
+        {
+          targetId: "directions-btn",
+          kicker: "GOOGLE MAPS",
+          text: "Kurla West boutique tak seedha rasta Google Maps par kholein."
+        },
+        {
+          targetId: "call-store-btn",
+          kicker: "DIRECT CALL",
+          text: "Kisi bhi sawal ya help ke liye +91 91372 25602 par call karein."
+        }
+      ];
+
+      const scrim = document.getElementById("tour-scrim");
+      const card = document.getElementById("tour-card");
+      const beak = document.getElementById("tour-beak");
+      const kickerEl = document.getElementById("tour-kicker");
+      const bodyEl = document.getElementById("tour-body");
+      const dotsEl = document.getElementById("tour-dots");
+      const nextBtn = document.getElementById("tour-next");
+      const nextIcon = document.getElementById("tour-next-icon");
+      const closeBtn = document.getElementById("tour-close");
+      const replayBtn = document.getElementById("replay-guide-btn");
+
+      let currentStep = 0;
+      let spotlightEl = null;
+      let running = false;
+
+      function buildDots() {
+        dotsEl.innerHTML = "";
+        const maxDots = 5;
+        const activeDot = Math.min(maxDots - 1, Math.floor((currentStep / STEPS.length) * maxDots));
+        for (let i = 0; i < maxDots; i++) {
+          const d = document.createElement("span");
+          d.className = "tour-dot" + (i === activeDot ? " active" : "");
+          dotsEl.appendChild(d);
+        }
+      }
+
+      function clearSpotlight() {
+        if (spotlightEl) {
+          spotlightEl.classList.remove("tour-spotlight");
+          spotlightEl = null;
+        }
+      }
+
+      function positionCard(el) {
+        const r = el.getBoundingClientRect();
+        const cw = card.offsetWidth || 280;
+        const ch = card.offsetHeight || 128;
+        const pad = 12;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        const centerX = r.left + r.width / 2;
+        const left = Math.max(pad, Math.min(vw - cw - pad, centerX - cw / 2));
+        card.style.left = `${left}px`;
+
+        const beakLeft = Math.max(18, Math.min(cw - 30, centerX - left - 6));
+        beak.style.left = `${beakLeft}px`;
+
+        if (vh - r.bottom >= ch + 18) {
+          card.style.top = `${r.bottom + 12}px`;
+          beak.className = "tour-beak up";
+        } else {
+          card.style.top = `${Math.max(pad, r.top - ch - 12)}px`;
+          beak.className = "tour-beak down";
+        }
+      }
+
+      function showStep(idx) {
+        clearSpotlight();
+        currentStep = Math.max(0, Math.min(idx, STEPS.length - 1));
+        const step = STEPS[currentStep];
+        const el = document.getElementById(step.targetId);
+
+        kickerEl.textContent = step.kicker;
+        bodyEl.textContent = step.text;
+        buildDots();
+
+        if (currentStep === STEPS.length - 1) {
+          nextIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />`;
+        } else {
+          nextIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />`;
+        }
+
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => {
+            if (!running) return;
+            el.classList.add("tour-spotlight");
+            spotlightEl = el;
+            positionCard(el);
+          }, 220);
+        }
+      }
+
+      function startTour() {
+        running = true;
+        scrim.classList.remove("hidden");
+        card.classList.remove("hidden");
+        showStep(0);
+      }
+
+      function endTour() {
+        running = false;
+        clearSpotlight();
+        scrim.classList.add("hidden");
+        card.classList.add("hidden");
+        try { localStorage.setItem(TOUR_STORAGE_KEY, "1"); } catch (e) {}
+      }
+
+      nextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (currentStep < STEPS.length - 1) {
+          showStep(currentStep + 1);
+        } else {
+          endTour();
+        }
+      });
+
+      closeBtn.addEventListener("click", endTour);
+      scrim.addEventListener("click", endTour);
+      replayBtn.addEventListener("click", startTour);
+
+      window.addEventListener("scroll", () => {
+        if (running && spotlightEl) positionCard(spotlightEl);
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (running && spotlightEl) positionCard(spotlightEl);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!running) return;
+        if (e.key === "Escape") endTour();
+        if (e.key === "ArrowRight" || e.key === "Enter") nextBtn.click();
+        if (e.key === "ArrowLeft" && currentStep > 0) showStep(currentStep - 1);
+      });
+
+      let seen = false;
+      try { seen = localStorage.getItem(TOUR_STORAGE_KEY) === "1"; } catch (e) {}
+
+      if (!seen) {
+        setTimeout(() => {
+          if (!running) startTour();
+        }, 700);
+      }
     });
   </script>
 </body>
